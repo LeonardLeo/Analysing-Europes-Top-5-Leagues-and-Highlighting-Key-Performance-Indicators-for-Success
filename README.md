@@ -44,6 +44,30 @@ These figures give equal weight to each of the eleven seasons per league, not to
 
 Associations are not causal or out-of-season predictions; the measures are calculated using the same season outcomes. Card data are less complete than scoring data.
 
+## Analytical visualisations
+
+### League scoring trends
+
+![Average goals per match by league and season](docs/figures/scoring_trends.jpg)
+
+### Competitive balance
+
+![Dispersion of points per game by league and season](docs/figures/competitive_balance.jpg)
+
+### Performance indicators
+
+![Within-season rank correlations with points per game](docs/figures/kpi_associations.jpg)
+
+### Attacking and defensive performance
+
+![Team-season scoring and concession rates coloured by points per game](docs/figures/attack_defence.jpg)
+
+### Scoring efficiency
+
+![Comparison of scoring efficiency for top-quartile and other teams](docs/figures/scoring_efficiency.jpg)
+
+The five images are generated from the verified Python run. The full-resolution figures and analytical tables are available in the [run outputs](https://github.com/LeonardLeo/Analysing-Europes-Top-5-Leagues-and-Highlighting-Key-Performance-Indicators-for-Success/actions/runs/47788149573/artifacts/16046066784).
+
 ## Power BI
 
 The [interactive Power BI dashboard](https://app.powerbi.com/view?r=eyJrIjoiYzA3NzU3NGUtM2ZiNC00YzIyLTg5MTYtY2M3ZDc4YTkzNGRjIiwidCI6IjY2NjYxMWFjLTE1NjktNDhjYy1iYjg5LWY2MjZkY2JmMjkxMSJ9) and original PBIX remain available. The new Python analysis is independent of Power BI and does not require a dashboard service to reproduce its results. Data licence terms are separate from any source-code licence.
