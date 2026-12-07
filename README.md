@@ -18,6 +18,32 @@ python league_analysis.py
 
 The analysis generates five charts, league-season summaries, team metrics, within-season associations, top-quartile comparisons and a consistency table for clubs with at least five recorded seasons in the same league.
 
+## Results
+
+The [validated execution](https://github.com/LeonardLeo/Analysing-Europes-Top-5-Leagues-and-Highlighting-Key-Performance-Indicators-for-Success/actions/runs/47787283085) reconciled all 1,078 team-season records. Ten rows had a recorded points total different from three points per win plus one per draw; the official recorded points are used. Yellow and red card counts were missing in 93 rows each; those observations are excluded only from relevant comparisons.
+
+| League | Mean season goals per match |
+| --- | ---: |
+| Bundesliga | 2.958 |
+| Premier League | 2.741 |
+| Serie A | 2.738 |
+| La Liga | 2.703 |
+| Ligue 1 | 2.549 |
+
+These figures give equal weight to each of the eleven seasons per league, not to every match in the entire period. The Bundesliga had the highest mean scoring rate. The median top-quartile team earned 1.941 points per game, compared with 1.184 among other teams.
+
+| Indicator | Median within-season Spearman correlation with points per game |
+| --- | ---: |
+| Goals scored per game | 0.858 |
+| Shots on target per game | 0.776 |
+| Clean sheet rate | 0.698 |
+| Goals per recorded shot on target | 0.590 |
+| Yellow cards per game | −0.349 |
+| Shots on target conceded per game | −0.716 |
+| Goals conceded per game | −0.806 |
+
+Associations are not causal or out-of-season predictions; the measures are calculated using the same season outcomes. Card data are less complete than scoring data.
+
 ## Power BI
 
 The [interactive Power BI dashboard](https://app.powerbi.com/view?r=eyJrIjoiYzA3NzU3NGUtM2ZiNC00YzIyLTg5MTYtY2M3ZDc4YTkzNGRjIiwidCI6IjY2NjYxMWFjLTE1NjktNDhjYy1iYjg5LWY2MjZkY2JmMjkxMSJ9) and original PBIX remain available. The new Python analysis is independent of Power BI and does not require a dashboard service to reproduce its results. Data licence terms are separate from any source-code licence.
