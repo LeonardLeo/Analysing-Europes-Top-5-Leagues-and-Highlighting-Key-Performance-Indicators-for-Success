@@ -71,3 +71,7 @@ The five images are generated from the verified Python run. The full-resolution 
 ## Power BI
 
 The [interactive Power BI dashboard](https://app.powerbi.com/view?r=eyJrIjoiYzA3NzU3NGUtM2ZiNC00YzIyLTg5MTYtY2M3ZDc4YTkzNGRjIiwidCI6IjY2NjYxMWFjLTE1NjktNDhjYy1iYjg5LWY2MjZkY2JmMjkxMSJ9) and original PBIX remain available. The new Python analysis is independent of Power BI and does not require a dashboard service to reproduce its results. Data licence terms are separate from any source-code licence.
+
+## Next-season performance forecasting
+
+The supplementary `next_season.py` experiment joins consecutive team-seasons within the same competition. It forecasts points per game using only previous-season statistics, compares a regularised linear model with previous-season persistence and a historical league mean, and selects regularisation using rolling validation on earlier seasons. The final two seasons are evaluated in chronological order. Teams without a consecutive previous season in that league are excluded and their count is reported. This is a returning-team forecast, not a forecast of a complete league table. Run `python -m unittest -v test_next_season` and `python next_season.py` to generate the prediction table, league-season error breakdown and two further charts.
