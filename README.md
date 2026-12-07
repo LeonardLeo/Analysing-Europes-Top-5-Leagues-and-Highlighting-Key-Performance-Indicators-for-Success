@@ -1,40 +1,23 @@
-# Analysing Europes' Top 5 Leagues Highlighting KPI for Success - 2010 to 2021
+# European Top Five Leagues: Performance Analytics
 
-## Overview
-This project aims to analyze football teams' performance data from the top 5 European leagues (Premier League, La Liga, Serie A, Bundesliga, and Ligue 1). The analysis includes exploratory data analysis (EDA), data cleaning, transformation, and feature engineering to derive insights and prepare the data for further analysis. The final output is a [PowerBI dashboard](https://app.powerbi.com/view?r=eyJrIjoiYzA3NzU3NGUtM2ZiNC00YzIyLTg5MTYtY2M3ZDc4YTkzNGRjIiwidCI6IjY2NjYxMWFjLTE1NjktNDhjYy1iYjg5LWY2MjZkY2JmMjkxMSJ9) providing insights across the 11 seasons from 2010 to 2021.
+A team-season analysis of the Premier League, La Liga, Serie A, Bundesliga and Ligue 1 from 2010–11 to 2020–21. It examines which attacking, defensive and disciplinary indicators are associated with league performance, how scoring environments change, and how consistently clubs perform over time.
 
-## Dataset
-The dataset used for this analysis is sourced from [Kaggle](https://www.kaggle.com/datasets/jehanbhathena/big-5-european-football-leagues-stats). It contains detailed statistics for football teams across different seasons and leagues. The columns contains stats of teams season by season and can be used to analyze performance of teams over the years.It consists of name of the team/club,games played,number of wins,number of losses,number of draws,points accumulated and other relevant football stats.
+## Data and approach
 
-## Dashboard
-You can find the final view of the Power BI dashboard, [here](https://app.powerbi.com/viewr=eyJrIjoiYzA3NzU3NGUtM2ZiNC00YzIyLTg5MTYtY2M3ZDc4YTkzNGRjIiwidCI6IjY2NjYxMWFjLTE1NjktNDhjYy1iYjg5LWY2MjZkY2JmMjkxMSJ9).
+The [source dataset](https://www.kaggle.com/datasets/jehanbhathena/big-5-european-football-leagues-stats) contains 1,078 team-season records across 55 league-seasons. The analysis checks team-season uniqueness and reconciles games and goal difference; official points are retained when they differ from wins and draws arithmetic. Per-game measures account for different season lengths. Rank percentiles and top-quartile comparisons account for league size.
 
-## Tools and Technologies Used
-- Python programming language
-- Libraries used:
-  - Pandas for data manipulation
-  - NumPy for numerical computations
-  - Matplotlib and Seaborn for data visualization
-- [Power BI](https://app.powerbi.com/view?r=eyJrIjoiYzA3NzU3NGUtM2ZiNC00YzIyLTg5MTYtY2M3ZDc4YTkzNGRjIiwidCI6IjY2NjYxMWFjLTE1NjktNDhjYy1iYjg5LWY2MjZkY2JmMjkxMSJ9) for dashboard creation
-- Microsoft Word for documentation
+Within-league-season Spearman correlations reduce confounding by competition and season. These are descriptive associations, not causal estimates or forecasts. Goals per recorded shot on target is an approximate scoring-efficiency ratio rather than an exact shot-conversion probability. Goals and goal difference are directly related to match outcomes and are not independent predictive evidence.
 
-## Project Structure
-- `README.md`: Overview of the project, dataset, tools used, and project structure (this file).
-- `coursework_data_quality_checks_&_data_cleaning.py`: Python script containing the code for data cleaning and quality checks.
-- `dashboard_visuals.pbix`: [Power BI](https://app.powerbi.com/viewr=eyJrIjoiYzA3NzU3NGUtM2ZiNC00YzIyLTg5MTYtY2M3ZDc4YTkzNGRjIiwidCI6IjY2NjYxMWFjLTE1NjktNDhjYy1iYjg5LWY2MjZkY2JmMjkxMSJ9) file containing the dashboard visuals created for data analysis.
-- `Report - Data Presentation.docx`: Word document explaining the process and methodology used in the analysis.
-- `datasets/`: Directory containing the dataset used for analysis.
-- `datasets/exploratory_data_analysis_tables/`: Directory containing CSV files of tables generated during exploratory data analysis.
+## Reproduce the analysis
 
-## How to Use
-1. Clone this repository to your local machine.
-2. Ensure you have Python, [Power BI](https://app.powerbi.com/viewr=eyJrIjoiYzA3NzU3NGUtM2ZiNC00YzIyLTg5MTYtY2M3ZDc4YTkzNGRjIiwidCI6IjY2NjYxMWFjLTE1NjktNDhjYy1iYjg5LWY2MjZkY2JmMjkxMSJ9), and Microsoft Word installed.
-3. Open and run `coursework_data_quality_checks_&_data_cleaning.py` in your Python environment for data cleaning and quality checks.
-4. Open `dashboard_visuals.pbix` in [PowerBI](https://app.powerbi.com/viewr=eyJrIjoiYzA3NzU3NGUtM2ZiNC00YzIyLTg5MTYtY2M3ZDc4YTkzNGRjIiwidCI6IjY2NjYxMWFjLTE1NjktNDhjYy1iYjg5LWY2MjZkY2JmMjkxMSJ9) to view the dashboard visuals.
-5. Refer to `Report - Data Presentation.docx` for a detailed explanation of the analysis process and methodology.
+```bash
+python -m pip install -r requirements-analysis.txt
+python -m unittest -v test_league_analysis
+python league_analysis.py
+```
 
-## Contributors
-- [Onyiriuba Leonard](https://www.linkedin.com/in/chukwubuikem-leonard-onyiriuba/) - Project Developer
+The analysis generates five charts, league-season summaries, team metrics, within-season associations, top-quartile comparisons and a consistency table for clubs with at least five recorded seasons in the same league.
 
-## License
-This project is licensed under the MIT. You are free to use, modify, and distribute this project for personal or commercial use.
+## Power BI
+
+The [interactive Power BI dashboard](https://app.powerbi.com/view?r=eyJrIjoiYzA3NzU3NGUtM2ZiNC00YzIyLTg5MTYtY2M3ZDc4YTkzNGRjIiwidCI6IjY2NjYxMWFjLTE1NjktNDhjYy1iYjg5LWY2MjZkY2JmMjkxMSJ9) and original PBIX remain available. The new Python analysis is independent of Power BI and does not require a dashboard service to reproduce its results. Data licence terms are separate from any source-code licence.
